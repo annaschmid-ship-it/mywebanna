@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paartherapie St. Gallen – Anna Helena Schmid</title>
+    <meta name="description" content="Paartherapie & Einzelberatung im Kanton St. Gallen. Zueinander finden, ohne sich dabei selbst zu verlieren.">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-cream: #FAF6F1;
+            --color-warm-white: #FDFCFA;
+            --color-sand: #E8DDD3;
+            --color-sand-light: #F2EDE7;
+            --color-terracotta: #C4856A;
+            --color-terracotta-deep: #A8694F;
+            --color-sage: #8B9E8B;
+            --color-sage-deep: #6B7F6B;
+            --color-text: #3A3330;
+            --color-text-light: #6B6360;
+            --color-text-muted: #958E8A;
+            --color-gold: #BFA57A;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Nunito Sans', -apple-system, sans-serif;
+            --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background: var(--color-cream);
+            line-height: 1.7;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ===================== NAVIGATION ===================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.2rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(250, 246, 241, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 20px rgba(58, 51, 48, 0.06);
+            padding: 0.8rem 3rem;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--color-text);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-logo span {
+            display: block;
+            font-size: 0.7rem;
+            font-family: var(--font-body);
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text-light);
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--color-terracotta);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--color-terracotta); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            background: var(--color-terracotta) !important;
+            color: white !important;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.78rem !important;
+            letter-spacing: 0.1em !important;
+            transition: var(--transition);
+        }
+
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover {
+            background: var(--color-terracotta-deep) !important;
+            color: white !important;
+            transform: translateY(-1px);
+        }
+
+        .nav-mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .nav-mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--color-text);
+            transition: var(--transition);
+        }
+
+        /* ===================== HERO ===================== */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 6rem 6rem 6rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--color-terracotta);
+            margin-bottom: 1.8rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.3s forwards;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 4vw, 3.6rem);
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--color-text);
+            margin-bottom: 1.6rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.5s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--color-terracotta);
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--color-text-light);
+            line-height: 1.85;
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.7s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.9s forwards;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(250,246,241,0.15), transparent 60%);
+            z-index: 1;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            animation: fadeIn 1.2s ease 0.4s forwards;
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.2s forwards;
+        }
+
+        .hero-scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: var(--color-sand);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: var(--color-terracotta);
+            animation: scrollDown 2s ease infinite;
+        }
+
+        /* ===================== BUTTONS ===================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--color-terracotta);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-terracotta-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(196, 133, 106, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text);
+            border: 1.5px solid var(--color-sand);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-terracotta);
+            color: var(--color-terracotta);
+        }
+
+        .btn-text {
+            background: none;
+            color: var(--color-terracotta);
+            padding: 0;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .btn-text::after {
+            content: '→';
+            margin-left: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .btn-text:hover::after { margin-left: 0.8rem; }
+
+        /* ===================== SECTIONS ===================== */
+        .section {
+            padding: 7rem 6rem;
+        }
+
+        .section-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--color-terracotta);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            font-weight: 500;
+            line-height: 1.25;
+            color: var(--color-text);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            line-height: 1.8;
+            max-width: 580px;
+            font-weight: 300;
+        }
+
+        /* ===================== PHILOSOPHY ===================== */
+        .philosophy {
+            background: var(--color-warm-white);
+            position: relative;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .philosophy-image {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+
+        .philosophy-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .philosophy-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .philosophy-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30%;
+            background: linear-gradient(transparent, rgba(58, 51, 48, 0.08));
+        }
+
+        .philosophy-accent {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 120px;
+            height: 120px;
+            border: 2px solid var(--color-sand);
+            border-radius: 16px;
+            z-index: -1;
+        }
+
+        .philosophy-features {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .philosophy-feature {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .philosophy-feature-icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--color-sand-light), var(--color-sand));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .philosophy-feature h4 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--color-text);
+        }
+
+        .philosophy-feature p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+
+        /* ===================== QUOTE BANNER ===================== */
+        .quote-banner {
+            background: var(--color-text);
+            padding: 5rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-banner::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display);
+            font-size: 14rem;
+            color: rgba(255,255,255,0.04);
+            line-height: 1;
+        }
+
+        .quote-banner blockquote {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            color: rgba(255,255,255,0.92);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.5;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===================== TOPICS ===================== */
+        .topics {
+            background: var(--color-cream);
+        }
+
+        .topics-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .topics-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .topic-card {
+            background: var(--color-warm-white);
+            border-radius: 16px;
+            padding: 2.2rem;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--color-terracotta);
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: left;
+        }
+
+        .topic-card:hover {
+            border-color: var(--color-sand);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(58, 51, 48, 0.06);
+        }
+
+        .topic-card:hover::before { transform: scaleX(1); }
+
+        .topic-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--color-sand-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .topic-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.6rem;
+        }
+
+        .topic-card p {
+            font-size: 0.88rem;
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+
+        /* ===================== SERVICES ===================== */
+        .services {
+            background: var(--color-warm-white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 3.5rem;
+        }
+
+        .service-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--color-cream);
+            transition: var(--transition);
+            border: 1px solid var(--color-sand-light);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(58, 51, 48, 0.08);
+        }
+
+        .service-card-image {
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .service-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-card-image img {
+            transform: scale(1.05);
+        }
+
+        .service-card-body {
+            padding: 2.2rem;
+        }
+
+        .service-card-body h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--color-text);
+        }
+
+        .service-card-body p {
+            font-size: 0.92rem;
+            color: var(--color-text-light);
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===================== PRICING ===================== */
+        .pricing {
+            background: var(--color-warm-white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .pricing-column-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-label {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .pricing-card {
+            background: var(--color-cream);
+            border: 1.5px solid var(--color-sand-light);
+            border-radius: 18px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .pricing-card:hover {
+            border-color: var(--color-sand);
+            box-shadow: 0 8px 30px rgba(58, 51, 48, 0.06);
+        }
+
+        .pricing-card-badge {
+            display: inline-block;
+            background: var(--color-terracotta);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card-badge.badge-outline {
+            background: transparent;
+            color: var(--color-text-light);
+            border: 1.5px solid var(--color-sand);
+        }
+
+        .pricing-amount {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.8rem;
+        }
+
+        .pricing-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-details span {
+            font-size: 0.88rem;
+            color: var(--color-text-light);
+        }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.8rem 2rem;
+            background: var(--color-sand-light);
+            border-radius: 14px;
+        }
+
+        .pricing-note p {
+            font-size: 0.88rem;
+            color: var(--color-text-light);
+            line-height: 1.7;
+            margin-bottom: 0.2rem;
+        }
+
+        .pricing-note p:last-child { margin-bottom: 0; }
+
+        /* ===================== FIRST SESSION ===================== */
+        .first-session {
+            background: linear-gradient(135deg, var(--color-sand-light) 0%, var(--color-cream) 100%);
+            position: relative;
+        }
+
+        .first-session-inner {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .first-session-content .section-title {
+            margin-bottom: 1.5rem;
+        }
+
+        .first-session-content p {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            line-height: 1.85;
+            margin-bottom: 1.5rem;
+        }
+
+        .first-session-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 2rem 0 2.5rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--color-terracotta);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .step-text h4 {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .step-text p {
+            font-size: 0.88rem;
+            margin-bottom: 0;
+        }
+
+        .first-session-image {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .first-session-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===================== TESTIMONIALS ===================== */
+        .testimonials {
+            background: var(--color-text);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(196,133,106,0.08), transparent 70%);
+        }
+
+        .testimonials .section-tag { color: var(--color-gold); }
+
+        .testimonials .section-title { color: rgba(255,255,255,0.95); }
+
+        .testimonials-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .stars {
+            color: var(--color-gold);
+            font-size: 1.1rem;
+            letter-spacing: 0.15em;
+        }
+
+        .rating-text {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 400;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 2.2rem;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .testimonial-quote {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-gold);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card p {
+            font-size: 0.92rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.75);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 0.05em;
+        }
+
+        /* ===================== CONTACT ===================== */
+        .contact {
+            background: var(--color-cream);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 5rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info-block {
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-info-block h4 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--color-text);
+        }
+
+        .contact-info-block p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.8;
+        }
+
+        .contact-info-block a {
+            color: var(--color-terracotta);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-info-block a:hover { color: var(--color-terracotta-deep); }
+
+        .contact-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--color-sand-light);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            color: var(--color-text-light);
+            margin-top: 0.5rem;
+        }
+
+        .contact-form {
+            background: var(--color-warm-white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--color-sand-light);
+        }
+
+        .contact-form h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1.1rem;
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            border: 1.5px solid var(--color-sand);
+            border-radius: 10px;
+            background: var(--color-cream);
+            color: var(--color-text);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--color-terracotta);
+            box-shadow: 0 0 0 3px rgba(196, 133, 106, 0.1);
+        }
+
+        .form-group textarea { min-height: 130px; resize: vertical; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* ===================== FOOTER ===================== */
+        .footer {
+            background: var(--color-text);
+            color: rgba(255,255,255,0.6);
+            padding: 3.5rem 6rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 600;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.45);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover { color: rgba(255,255,255,0.8); }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            border-color: var(--color-terracotta);
+            color: var(--color-terracotta);
+        }
+
+        .footer-bottom {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* ===================== ANIMATIONS ===================== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scrollDown {
+            0% { top: -40px; }
+            100% { top: 40px; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (max-width: 1100px) {
+            .section { padding: 5rem 3rem; }
+            .nav { padding: 1rem 2rem; }
+            .nav.scrolled { padding: 0.7rem 2rem; }
+            .footer { padding: 3rem; }
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .hero-content {
+                padding: 7rem 3rem 4rem;
+                order: 2;
+            }
+
+            .hero-image-wrapper {
+                order: 1;
+                height: 50vh;
+            }
+
+            .hero-scroll-indicator { display: none; }
+
+            .philosophy-grid,
+            .first-session-inner,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .services-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .topics-grid { grid-template-columns: 1fr 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+
+            .nav-links { display: none; }
+            .nav-mobile-toggle { display: flex; }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .quote-banner { padding: 4rem 2.5rem; }
+        }
+
+        @media (max-width: 600px) {
+            .section { padding: 4rem 1.5rem; }
+            .hero-content { padding: 6rem 1.5rem 3rem; }
+            .topics-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer { padding: 2.5rem 1.5rem; }
+            .quote-banner { padding: 3rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo">
+            Anna Helena Schmid
+            <span>Paartherapie St. Gallen</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#philosophy">Über mich</a></li>
+            <li><a href="#topics">Themen</a></li>
+            <li><a href="#services">Angebot</a></li>
+            <li><a href="#pricing">Preise</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+            <li><a href="#first-session" class="nav-cta">Erstgespräch buchen</a></li>
+        </ul>
+        <div class="nav-mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-tag">Paartherapie & Einzelberatung · Kanton St. Gallen</p>
+            <h1 class="hero-title">Zueinander finden,<br>ohne sich dabei<br><em>selbst zu verlieren.</em></h1>
+            <p class="hero-subtitle">Ich helfe Ihnen, wieder in Kontakt zu kommen – mit sich selbst und miteinander. Damit Liebe nicht schwer, sondern wieder leicht wird.</p>
+            <div class="hero-actions">
+                <a href="#first-session" class="btn btn-primary">Erstgespräch buchen</a>
+                <a href="#philosophy" class="btn btn-secondary">Mehr erfahren</a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper">
+            <!-- Platzhalterbild – ersetzen Sie dies mit Ihrem eigenen Foto -->
+            <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=900&h=1100&fit=crop&crop=faces" alt="Anna Helena Schmid – Paartherapie St. Gallen" class="hero-image">
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>Entdecken</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY / ÜBER MICH -->
+    <section class="section philosophy" id="philosophy">
+        <div class="philosophy-grid">
+            <div class="philosophy-image reveal">
+                <div class="philosophy-accent"></div>
+                <!-- Ersetzen Sie das Bild mit Ihrem eigenen -->
+                <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=700&h=900&fit=crop" alt="Anna Helena Schmid">
+            </div>
+            <div class="reveal">
+                <p class="section-tag">Über mich</p>
+                <h2 class="section-title">Klar, ehrlich & empathisch –<br>genau das brauchen Beziehungen.</h2>
+                <p class="section-subtitle">Ich bin Anna Helena Schmid, zertifizierte Paarberaterin und systemische Therapeutin. Meine Arbeit basiert auf dem Vertrauen, dass jede Beziehung die Chance auf ein neues Kapitel verdient.</p>
+                <div class="philosophy-features">
+                    <div class="philosophy-feature">
+                        <div class="philosophy-feature-icon">✦</div>
+                        <div>
+                            <h4>Empathisch & präzise</h4>
+                            <p>Ich bringe die Themen klar auf den Punkt – mit Feingefühl und ohne Umwege.</p>
+                        </div>
+                    </div>
+                    <div class="philosophy-feature">
+                        <div class="philosophy-feature-icon">◇</div>
+                        <div>
+                            <h4>Handeln statt nur reden</h4>
+                            <p>Mit Übungen, Reflexion und konkreten Tools für spürbare Veränderung.</p>
+                        </div>
+                    </div>
+                    <div class="philosophy-feature">
+                        <div class="philosophy-feature-icon">○</div>
+                        <div>
+                            <h4>Nachhaltige Veränderung</h4>
+                            <p>Individuell abgestimmt auf Ihren Charakter, Ihr Tempo und Ihre Themen.</p>
+                        </div>
+                    </div>
+                    <div class="philosophy-feature">
+                        <div class="philosophy-feature-icon">□</div>
+                        <div>
+                            <h4>Fundiertes Fundament</h4>
+                            <p>Zertifizierte Ausbildung, Studium & kontinuierliche Weiterbildung in Paarberatung & systemischer Therapie.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE BANNER -->
+    <div class="quote-banner">
+        <blockquote class="reveal">Manchmal genügt ein erstes Gespräch, um die Richtung zu ändern.</blockquote>
+    </div>
+
+    <!-- TOPICS -->
+    <section class="section topics" id="topics">
+        <div class="topics-header reveal">
+            <p class="section-tag">Schwerpunkte</p>
+            <h2 class="section-title">Typische Themen in meiner Praxis</h2>
+            <p class="section-subtitle">Jedes Paar ist einzigartig – und doch begegnen mir bestimmte Themen immer wieder. Hier finden Sie sich möglicherweise wieder.</p>
+        </div>
+        <div class="topics-grid">
+            <div class="topic-card reveal">
+                <div class="topic-icon">💔</div>
+                <h3>Kränkungen & Vertrauensbrüche</h3>
+                <p>Wenn das Vertrauen erschüttert wurde und Sie einen Weg zurück zueinander suchen.</p>
+            </div>
+            <div class="topic-card reveal">
+                <div class="topic-icon">🔄</div>
+                <h3>Wiederkehrende Streitthemen</h3>
+                <p>Dieselben Konflikte, die immer wieder hochkommen – und nie wirklich gelöst werden.</p>
+            </div>
+            <div class="topic-card reveal">
+                <div class="topic-icon">🤍</div>
+                <h3>Emotionaler Rückzug</h3>
+                <p>Wenn Nähe verloren geht und Schweigen den Raum zwischen Ihnen füllt.</p>
+            </div>
+            <div class="topic-card reveal">
+                <div class="topic-icon">🔥</div>
+                <h3>Stillstand in der Sexualität</h3>
+                <p>Wenn Intimität und Leidenschaft aus dem Alltag verschwunden sind.</p>
+            </div>
+            <div class="topic-card reveal">
+                <div class="topic-icon">⏳</div>
+                <h3>Vergangene Beziehungen</h3>
+                <p>Alte Muster und ungelöste Erfahrungen, die Ihre aktuelle Beziehung beeinflussen.</p>
+            </div>
+            <div class="topic-card reveal">
+                <div class="topic-icon">🕊️</div>
+                <h3>Trennungsbegleitung</h3>
+                <p>Einen respektvollen und achtsamen Weg finden, wenn sich Wege trennen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services">
+        <div class="reveal" style="text-align:center; margin-bottom: 1rem;">
+            <p class="section-tag">Angebot</p>
+            <h2 class="section-title">Für Paare. Für Sie allein.</h2>
+            <p class="section-subtitle" style="margin: 0 auto;">Ob gemeinsam oder im Einzelgespräch – der erste Schritt zählt.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&h=500&fit=crop" alt="Paarberatung">
+                </div>
+                <div class="service-card-body">
+                    <h3>Paarberatung</h3>
+                    <p>Paargespräche machen Beziehungsmuster sichtbar und eröffnen neue Perspektiven. Im geschützten Rahmen entsteht ein klarer Dialog, der Verständnis fördert und tragfähige Veränderungen ermöglicht.</p>
+                    <a href="#first-session" class="btn-text">Termin für Paare buchen</a>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-card-image">
+                    <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=700&h=500&fit=crop" alt="Einzelberatung">
+                </div>
+                <div class="service-card-body">
+                    <h3>Einzelberatung</h3>
+                    <p>Einzelgespräche zu Beziehungsthemen schaffen Klarheit über eigene Muster und Bedürfnisse. Hier werden Ressourcen gestärkt und konstruktive Wege für erfüllende Beziehungen entwickelt.</p>
+                    <a href="#first-session" class="btn-text">Termin Einzelperson buchen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section pricing" id="pricing">
+        <div class="reveal" style="text-align:center; margin-bottom: 3.5rem;">
+            <p class="section-tag">Termine & Investition</p>
+            <h2 class="section-title">Transparente Preise für Ihren Weg</h2>
+            <p class="section-subtitle" style="margin: 0 auto;">Die Investition in Ihre Beziehung – oder in sich selbst – beginnt mit dem ersten Gespräch.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-column reveal">
+                <div class="pricing-column-header">
+                    <span class="pricing-label">Für Paare</span>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-card-badge">Erstgespräch</div>
+                    <div class="pricing-amount">CHF 180</div>
+                    <div class="pricing-details">
+                        <span>⏱ 1 Std. 30 Min.</span>
+                        <span>Kennenlernen & erste Einschätzung</span>
+                    </div>
+                    <a href="https://www.paartherapie-st-gallen.ch/booking-calendar/erstgespräch-paare-1" class="btn btn-primary" target="_blank" style="width:100%; justify-content:center;">Erstgespräch buchen</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-card-badge badge-outline">Fortlaufende Sitzungen</div>
+                    <div class="pricing-amount">CHF 240</div>
+                    <div class="pricing-details">
+                        <span>⏱ 1 Std. 30 Min.</span>
+                        <span>Vertiefende Paargespräche</span>
+                    </div>
+                    <a href="https://www.paartherapie-st-gallen.ch/booking-calendar/fortlaufende-paargespräche" class="btn btn-secondary" target="_blank" style="width:100%; justify-content:center;">Termin buchen</a>
+                </div>
+            </div>
+            <div class="pricing-column reveal">
+                <div class="pricing-column-header">
+                    <span class="pricing-label">Für Einzelpersonen</span>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-card-badge">Erstgespräch</div>
+                    <div class="pricing-amount">CHF 110</div>
+                    <div class="pricing-details">
+                        <span>⏱ 1 Std.</span>
+                        <span>Kennenlernen & erste Einschätzung</span>
+                    </div>
+                    <a href="https://www.paartherapie-st-gallen.ch/booking-calendar/ertsgespräch-einzelperson" class="btn btn-primary" target="_blank" style="width:100%; justify-content:center;">Erstgespräch buchen</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-card-badge badge-outline">Fortlaufende Sitzungen</div>
+                    <div class="pricing-amount">CHF 160</div>
+                    <div class="pricing-details">
+                        <span>⏱ 1 Std.</span>
+                        <span>Vertiefende Einzelgespräche</span>
+                    </div>
+                    <a href="https://www.paartherapie-st-gallen.ch/booking-calendar/fortlaufende-einzelgespräche" class="btn btn-secondary" target="_blank" style="width:100%; justify-content:center;">Termin buchen</a>
+                </div>
+            </div>
+        </div>
+        <div class="pricing-note reveal">
+            <p>📍 Standort Rorschach (Mo & Di) · Standort Rebstein (Mi – Fr) · Online-Termine ebenfalls möglich</p>
+            <p>Öffnungszeiten: 09:00 – 17:30 Uhr · Abendtermine auf Anfrage</p>
+        </div>
+    </section>
+
+    <!-- FIRST SESSION -->
+    <section class="section first-session" id="first-session">
+        <div class="first-session-inner">
+            <div class="first-session-content reveal">
+                <p class="section-tag">Der erste Schritt</p>
+                <h2 class="section-title">Das Erstgespräch – Ihr Weg zu mehr Klarheit.</h2>
+                <p>In einem geschützten Rahmen sprechen wir über das, was im Alltag oft untergeht. Sie gewinnen Ruhe, Verständnis und einen klaren Blick darauf, wie es weitergehen kann.</p>
+                <div class="first-session-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-text">
+                            <h4>Termin wählen</h4>
+                            <p>Buchen Sie Ihr Erstgespräch online – unkompliziert und schnell.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-text">
+                            <h4>Ankommen & Erzählen</h4>
+                            <p>Im geschützten Rahmen sprechen wir über das, was Sie bewegt.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">
+                            <h4>Klarheit gewinnen</h4>
+                            <p>Gemeinsam entwickeln wir einen Weg, der zu Ihnen passt.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a href="https://www.paartherapie-st-gallen.ch/termine-investition" class="btn btn-primary" target="_blank">Erstgespräch buchen</a>
+                </div>
+            </div>
+            <div class="first-session-image reveal">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&h=900&fit=crop" alt="Erstgespräch">
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials">
+        <div class="reveal">
+            <p class="section-tag">Erfahrungen</p>
+            <h2 class="section-title">Was meine Klienten sagen</h2>
+            <div class="testimonials-rating">
+                <span class="stars">★ ★ ★ ★ ★</span>
+                <span class="rating-text">5 von 5 · 12 Google-Bewertungen</span>
+            </div>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <div class="testimonial-quote">"</div>
+                <p>Anna zeichnet sich durch respektvolle Begegnungen auf Augenhöhe aus. Man fühlt sich bei ihr bestens aufgehoben.</p>
+                <div class="testimonial-author">— M.</div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="testimonial-quote">"</div>
+                <p>Frau Schmid hat mir gleich in der ersten Sitzung meine Unsicherheit nehmen können. Behutsam, aber auch mit klarer Linie zeigte sie neue Wege auf. Eine volle Empfehlung.</p>
+                <div class="testimonial-author">— C.</div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="testimonial-quote">"</div>
+                <p>Bereichernde und menschliche Gespräche! Professionell und herzlich zugleich – eine echte Empfehlung!</p>
+                <div class="testimonial-author">— S.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+        <div class="reveal">
+            <p class="section-tag">Kontakt</p>
+            <h2 class="section-title">Lassen Sie uns sprechen.</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="reveal">
+                <div class="contact-info-block">
+                    <h4>Standort Rorschach</h4>
+                    <p>Kirchstrasse 11, 9400 Rorschach<br>Termine am Montag & Dienstag</p>
+                </div>
+                <div class="contact-info-block">
+                    <h4>Standort Rebstein</h4>
+                    <p>Alte Landstrasse 106, 9445 Rebstein<br>ri.nova Impulszentrum<br>Termine von Mittwoch bis Freitag</p>
+                </div>
+                <div class="contact-info-block">
+                    <h4>Öffnungszeiten</h4>
+                    <p>Mo – Fr: 09:00 – 17:30 Uhr<br>Abendtermine auf Anfrage</p>
+                    <div class="contact-badge">📞 +41 78 445 23 94</div>
+                </div>
+                <div class="contact-info-block">
+                    <h4>E-Mail</h4>
+                    <p><a href="mailto:annaschmid@paartherapie-st-gallen.ch">annaschmid@paartherapie-st-gallen.ch</a></p>
+                </div>
+            </div>
+            <div class="contact-form reveal">
+                <h3>Noch offene Fragen?</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" placeholder="Ihr Name">
+                    </div>
+                    <div class="form-group">
+                        <label>E-Mail</label>
+                        <input type="email" placeholder="Ihre E-Mail-Adresse">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Betreff</label>
+                    <input type="text" placeholder="Worum geht es?">
+                </div>
+                <div class="form-group">
+                    <label>Nachricht *</label>
+                    <textarea placeholder="Ihre Nachricht an mich…"></textarea>
+                </div>
+                <button class="btn btn-primary" style="width:100%; justify-content:center;">Nachricht senden</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">Anna Helena Schmid</div>
+            <ul class="footer-links">
+                <li><a href="#">Datenschutz</a></li>
+                <li><a href="#">AGB</a></li>
+                <li><a href="#">Impressum</a></li>
+                <li><a href="#">Cookies</a></li>
+            </ul>
+            <div class="footer-social">
+                <a href="https://www.linkedin.com/company/107045974/" target="_blank" title="LinkedIn">in</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Anna Helena Schmid. Alle Rechte vorbehalten.
+        </div>
+    </footer>
+
+    <script>
+        // Scroll-based nav background
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
